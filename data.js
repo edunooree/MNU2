@@ -1,0 +1,222 @@
+const universityData = [
+  {
+    id: "mokpo",
+    name: "국립목포대학교",
+    region: "호남권",
+    type: "국립",
+    students: 6125,
+    freshmanFillRate: 99.9,
+    enrolledFillRate: 108.5,
+    eduCostPerStudent: 26800000,
+    researchPerProfessor: 0.85
+  },
+  {
+    id: "suncheon",
+    name: "국립순천대학교",
+    region: "호남권",
+    type: "국립",
+    students: 5840,
+    freshmanFillRate: 99.8,
+    enrolledFillRate: 106.2,
+    eduCostPerStudent: 25200000,
+    researchPerProfessor: 0.78
+  },
+  {
+    id: "kunsan",
+    name: "국립군산대학교",
+    region: "호남권",
+    type: "국립",
+    students: 5510,
+    freshmanFillRate: 98.5,
+    enrolledFillRate: 104.1,
+    eduCostPerStudent: 24500000,
+    researchPerProfessor: 0.72
+  },
+  {
+    id: "dongshin",
+    name: "동신대학교",
+    region: "호남권",
+    type: "사립",
+    students: 5230,
+    freshmanFillRate: 95.8,
+    enrolledFillRate: 101.4,
+    eduCostPerStudent: 17200000,
+    researchPerProfessor: 0.58
+  },
+  {
+    id: "woosuk",
+    name: "우석대학교",
+    region: "호남권",
+    type: "사립",
+    students: 6240,
+    freshmanFillRate: 92.4,
+    enrolledFillRate: 98.6,
+    eduCostPerStudent: 16800000,
+    researchPerProfessor: 0.55
+  },
+  {
+    id: "sahmyook",
+    name: "삼육대학교",
+    region: "수도권",
+    type: "사립",
+    students: 5780,
+    freshmanFillRate: 100.0,
+    enrolledFillRate: 114.2,
+    eduCostPerStudent: 18500000,
+    researchPerProfessor: 0.65
+  },
+  {
+    id: "hansung",
+    name: "한성대학교",
+    region: "수도권",
+    type: "사립",
+    students: 6850,
+    freshmanFillRate: 100.0,
+    enrolledFillRate: 115.8,
+    eduCostPerStudent: 19100000,
+    researchPerProfessor: 0.68
+  },
+  {
+    id: "seokyeong",
+    name: "서경대학교",
+    region: "수도권",
+    type: "사립",
+    students: 6150,
+    freshmanFillRate: 99.8,
+    enrolledFillRate: 112.5,
+    eduCostPerStudent: 17800000,
+    researchPerProfessor: 0.62
+  },
+  {
+    id: "anyang",
+    name: "안양대학교",
+    region: "수도권",
+    type: "사립",
+    students: 5280,
+    freshmanFillRate: 99.2,
+    enrolledFillRate: 108.4,
+    eduCostPerStudent: 16200000,
+    researchPerProfessor: 0.52
+  },
+  {
+    id: "hanbat",
+    name: "국립한밭대학교",
+    region: "충청권",
+    type: "국립",
+    students: 6920,
+    freshmanFillRate: 99.9,
+    enrolledFillRate: 112.4,
+    eduCostPerStudent: 22100000,
+    researchPerProfessor: 0.92
+  },
+  {
+    id: "seowon",
+    name: "서원대학교",
+    region: "충청권",
+    type: "사립",
+    students: 5980,
+    freshmanFillRate: 96.5,
+    enrolledFillRate: 102.1,
+    eduCostPerStudent: 15800000,
+    researchPerProfessor: 0.54
+  },
+  {
+    id: "sangmyung_c",
+    name: "상명대학교(천안)",
+    region: "충청권",
+    type: "사립",
+    students: 6210,
+    freshmanFillRate: 99.5,
+    enrolledFillRate: 109.8,
+    eduCostPerStudent: 18200000,
+    researchPerProfessor: 0.67
+  },
+  {
+    id: "daejeon",
+    name: "대전대학교",
+    region: "충청권",
+    type: "사립",
+    students: 6750,
+    freshmanFillRate: 94.2,
+    enrolledFillRate: 100.5,
+    eduCostPerStudent: 17100000,
+    researchPerProfessor: 0.60
+  },
+  {
+    id: "andong",
+    name: "국립안동대학교",
+    region: "영남권",
+    type: "국립",
+    students: 5120,
+    freshmanFillRate: 97.2,
+    enrolledFillRate: 102.5,
+    eduCostPerStudent: 26100000,
+    researchPerProfessor: 0.75
+  },
+  {
+    id: "tongmyong",
+    name: "동명대학교",
+    region: "영남권",
+    type: "사립",
+    students: 5820,
+    freshmanFillRate: 93.8,
+    enrolledFillRate: 97.8,
+    eduCostPerStudent: 16500000,
+    researchPerProfessor: 0.56
+  },
+  {
+    id: "silla",
+    name: "신라대학교",
+    region: "영남권",
+    type: "사립",
+    students: 6450,
+    freshmanFillRate: 91.5,
+    enrolledFillRate: 96.2,
+    eduCostPerStudent: 15900000,
+    researchPerProfessor: 0.53
+  },
+  {
+    id: "youngsan",
+    name: "영산대학교",
+    region: "영남권",
+    type: "사립",
+    students: 5350,
+    freshmanFillRate: 90.8,
+    enrolledFillRate: 95.1,
+    eduCostPerStudent: 15400000,
+    researchPerProfessor: 0.51
+  },
+  {
+    id: "kangnung",
+    name: "국립강릉원주대학교",
+    region: "강원권",
+    type: "국립",
+    students: 6780,
+    freshmanFillRate: 99.6,
+    enrolledFillRate: 109.1,
+    eduCostPerStudent: 25800000,
+    researchPerProfessor: 0.81
+  },
+  {
+    id: "hallym",
+    name: "한림대학교",
+    region: "강원권",
+    type: "사립",
+    students: 6950,
+    freshmanFillRate: 99.7,
+    enrolledFillRate: 111.2,
+    eduCostPerStudent: 24100000,
+    researchPerProfessor: 0.88
+  },
+  {
+    id: "sangji",
+    name: "상지대학교",
+    region: "강원권",
+    type: "사립",
+    students: 6380,
+    freshmanFillRate: 89.5,
+    enrolledFillRate: 93.4,
+    eduCostPerStudent: 15100000,
+    researchPerProfessor: 0.48
+  }
+];

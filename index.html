@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="대학알리미 공시 자료를 바탕으로 재학생 5,000명~7,000명 규모의 전국 20개 대학교와 국립목포대학교의 핵심 경쟁력을 시뮬레이션 및 비교하는 대시보드입니다.">
+  <title>국립목포대학교 대학 경쟁력 분석기</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  
+  <!-- Utility Top Bar (공식 홈페이지 탑바 구현) -->
+  <div class="utility-top-bar">
+    <div class="utility-container">
+      <ul class="utility-links">
+        <li><a href="https://www.mokpo.ac.kr/www/1456/subview.do" target="_blank">학과바로가기(도림)</a></li>
+        <li><a href="https://www.mokpo.ac.kr/www/2073/subview.do" target="_blank">학과바로가기(담양)</a></li>
+        <li><a href="https://damyang.mokpo.ac.kr" target="_blank">(구)전남도립대</a></li>
+        <li><a href="https://mnuwb.mokpo.ac.kr/uat/uia/loginForm.do" target="_blank" style="font-weight: 700; color: var(--mnu-blue);">국립목포대포털</a></li>
+      </ul>
+      <div class="utility-right">
+        <a href="https://eng.mokpo.ac.kr" target="_blank" style="margin-right: 12px;">ENGLISH</a>
+        <a href="https://china.mokpo.ac.kr" target="_blank" style="margin-right: 12px;">中國語</a>
+        <a href="#" onclick="alert('분석기 전용 모드입니다. 로그인이 필요하지 않습니다.'); return false;">로그인</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-container">
+    
+    <!-- Header (공식 홈페이지 헤더 구조 구현) -->
+    <header class="glass-panel">
+      <div class="brand-section">
+        <img src="mnu_symbol.png" alt="국립목포대학교 심볼" class="mnu-logo-symbol-img">
+        <div class="brand-text">
+          <h1>국립목포대학교</h1>
+          <p>MOKPO NATIONAL UNIVERSITY</p>
+        </div>
+      </div>
+      
+      <!-- GNB 데코레이션 메뉴 -->
+      <ul class="nav-decoration">
+        <li>학교소개</li>
+        <li>대학/대학원</li>
+        <li>대학생활</li>
+        <li class="active">경쟁력분석기</li>
+      </ul>
+    </header>
+
+    <!-- Overview Highlights of MNU -->
+    <div class="highlights-container">
+      
+      <!-- MNU Profile Card -->
+      <div class="glass-panel mnu-profile-card">
+        <div class="profile-header">
+          <span class="badge-national">글로컬30 국립대학</span>
+          <h2>국립목포대학교</h2>
+          <p style="color: var(--text-sub); font-size: 12px; margin-top: 6px; line-height: 1.5;">
+            전라남도 대표 국립대학교로서 우수한 교육 재정과 풍부한 인프라 투자를 기반으로 전국 중소규모 대학군 중 최상위권의 경쟁력을 달성하고 있습니다.
+          </p>
+        </div>
+        <div class="profile-grid">
+          <div class="profile-item">
+            <div class="profile-label">비교군 내 종합 순위</div>
+            <div class="profile-value" id="rank-total" style="color: var(--mnu-blue); font-size: 24px;">-위<span> / 20개교</span></div>
+          </div>
+          <div class="profile-item">
+            <div class="profile-label">종합 시뮬레이션 점수</div>
+            <div class="profile-value" id="mnu-total-score" style="color: var(--mnu-green); font-size: 24px;">-점</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Grid -->
+      <div class="highlights-grid">
+        
+        <!-- Metric 1: 신입생충원율 -->
+        <div class="highlight-stat-card">
+          <div class="stat-icon green">🎓</div>
+          <div class="stat-info">
+            <h3>신입생 충원율</h3>
+            <div class="stat-number-row">
+              <span class="stat-number">99.9%</span>
+              <span class="stat-rank top" id="rank-freshman">1위</span>
+            </div>
+            <p style="color: var(--text-muted); font-size: 11px; margin-top: 4px;">공시정원 대비 입학인원 비율</p>
+          </div>
+        </div>
+
+        <!-- Metric 2: 재학생충원율 -->
+        <div class="highlight-stat-card">
+          <div class="stat-icon blue">📈</div>
+          <div class="stat-info">
+            <h3>재학생 충원율</h3>
+            <div class="stat-number-row">
+              <span class="stat-number">108.5%</span>
+              <span class="stat-rank good" id="rank-enrolled">6위</span>
+            </div>
+            <p style="color: var(--text-muted); font-size: 11px; margin-top: 4px;">편제정원 대비 재학생 비율</p>
+          </div>
+        </div>
+
+        <!-- Metric 3: 1인당 교육비 -->
+        <div class="highlight-stat-card">
+          <div class="stat-icon orange">💰</div>
+          <div class="stat-info">
+            <h3>1인당 교육비</h3>
+            <div class="stat-number-row">
+              <span class="stat-number">2,680</span>
+              <span class="stat-unit">만원</span>
+              <span class="stat-rank top" id="rank-education">1위</span>
+            </div>
+            <p style="color: var(--text-muted); font-size: 11px; margin-top: 4px;">학생 1인에게 투자하는 연간 교육비</p>
+          </div>
+        </div>
+
+        <!-- Metric 4: 교수논문실적 -->
+        <div class="highlight-stat-card">
+          <div class="stat-icon gray">📑</div>
+          <div class="stat-info">
+            <h3>교수 논문 실적</h3>
+            <div class="stat-number-row">
+              <span class="stat-number">0.85</span>
+              <span class="stat-unit">편</span>
+              <span class="stat-rank good" id="rank-research">4위</span>
+            </div>
+            <p style="color: var(--text-muted); font-size: 11px; margin-top: 4px;">전임교원 1인당 연간 논문 게재수</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Interactive Control Panel -->
+    <div class="dashboard-controls">
+      
+      <!-- Weight Simulator -->
+      <div class="glass-panel simulator-panel highlight-blue">
+        <h3>📊 종합 경쟁력 가중치 시뮬레이터</h3>
+        <p style="color: var(--text-sub); font-size: 12px; margin-bottom: 16px;">
+          신입생 충원율, 재학생 충원율, 1인당 교육비, 교수 논문 실적의 가중치를 자유롭게 변경해 보세요. 합산 점수에 맞게 비율이 실시간 계산됩니다.
+        </p>
+        
+        <div class="simulator-grid">
+          
+          <div class="slider-container">
+            <div class="slider-header">
+              <span class="slider-label">신입생 충원율 중요도</span>
+              <span class="slider-weight" id="weight-freshman">25%</span>
+            </div>
+            <input type="range" min="0" max="100" value="25" class="custom-slider green" id="slider-freshman">
+          </div>
+
+          <div class="slider-container">
+            <div class="slider-header">
+              <span class="slider-label">재학생 충원율 중요도</span>
+              <span class="slider-weight" id="weight-enrolled">25%</span>
+            </div>
+            <input type="range" min="0" max="100" value="25" class="custom-slider blue" id="slider-enrolled">
+          </div>
+
+          <div class="slider-container">
+            <div class="slider-header">
+              <span class="slider-label">1인당 교육비 중요도</span>
+              <span class="slider-weight" id="weight-education">25%</span>
+            </div>
+            <input type="range" min="0" max="100" value="25" class="custom-slider orange" id="slider-education">
+          </div>
+
+          <div class="slider-container">
+            <div class="slider-header">
+              <span class="slider-label">교수 논문 실적 중요도</span>
+              <span class="slider-weight" id="weight-research">25%</span>
+            </div>
+            <input type="range" min="0" max="100" value="25" class="custom-slider gray" id="slider-research">
+          </div>
+
+          <!-- Cumulative indicator bar -->
+          <div class="weight-indicator-bar">
+            <div class="weight-segment weight-segment-1" id="seg-freshman"></div>
+            <div class="weight-segment weight-segment-2" id="seg-enrolled"></div>
+            <div class="weight-segment weight-segment-3" id="seg-education"></div>
+            <div class="weight-segment weight-segment-4" id="seg-research"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Filters Panel -->
+      <div class="glass-panel filter-panel">
+        <h3>🔍 비교 대상 대학 필터</h3>
+        <div class="filter-group">
+          <label class="filter-label">지역 선택</label>
+          <select class="select-custom" id="select-region">
+            <option value="all">전국 비교 (20개교 전체)</option>
+            <option value="수도권">수도권 (4개교)</option>
+            <option value="충청권">충청권 (4개교)</option>
+            <option value="호남권">호남권 (5개교)</option>
+            <option value="영남권">영남권 (4개교)</option>
+            <option value="강원권">강원권 (3개교)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">설립 구분</label>
+          <select class="select-custom" id="select-type">
+            <option value="all">전체 (국립+사립)</option>
+            <option value="국립">국립 대학교</option>
+            <option value="사립">사립 대학교</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Visualization Grid -->
+    <div class="dashboard-grid">
+      
+      <!-- Main Horizontal Bar Chart -->
+      <div class="glass-panel chart-panel highlight-blue">
+        <div class="chart-header">
+          <h3>📊 가중치 반영 종합 경쟁력 순위</h3>
+          <span style="font-size: 11px; color: var(--text-sub); background: var(--bg-utility); padding: 4px 8px; border-radius: 4px;">Min-Max Normalization</span>
+        </div>
+        <div class="chart-content-wrapper">
+          <canvas id="mainRankChart"></canvas>
+        </div>
+      </div>
+
+      <!-- 1:1 Radar Comparison Chart -->
+      <div class="glass-panel compare-panel highlight-green">
+        <div class="chart-header">
+          <h3>🎯 목포대 vs 1:1 심층 비교</h3>
+        </div>
+        
+        <div class="compare-selector">
+          <span style="font-size: 13px; font-weight: 700; color: var(--mnu-blue);">국립목포대학교</span>
+          <span class="compare-vs">VS</span>
+          <select class="select-custom" id="select-compare" style="width: auto; flex-grow: 1;">
+            <!-- Programmatically populated options -->
+          </select>
+        </div>
+
+        <div class="radar-chart-container">
+          <canvas id="compareRadarChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full Data Table -->
+    <div class="glass-panel table-panel">
+      <div class="table-header-controls">
+        <h3 class="table-title">📋 지표별 대학 공시 상세 데이터</h3>
+        <input type="text" class="table-search" id="table-search" placeholder="대학명 또는 지역 검색...">
+      </div>
+
+      <div class="table-wrapper">
+        <table class="custom-table" id="university-table">
+          <thead>
+            <tr>
+              <th data-sort="rank" class="sort-active">순위 ↕</th>
+              <th data-sort="name">대학명 ↕</th>
+              <th data-sort="region">지역 ↕</th>
+              <th data-sort="type">설립구분 ↕</th>
+              <th data-sort="students">재학생수 ↕</th>
+              <th data-sort="freshmanFillRate">신입생 충원율 ↕</th>
+              <th data-sort="enrolledFillRate">재학생 충원율 ↕</th>
+              <th data-sort="eduCostPerStudent">1인당 교육비 ↕</th>
+              <th data-sort="researchPerProfessor">교수 논문실적 ↕</th>
+              <th data-sort="score">종합 점수 ↕</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <!-- Programmatically rendered table rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Scrolling Ranking Dashboard -->
+    <div class="glass-panel rankings-list-panel">
+      <h3 style="font-size: 16px; font-weight:700; color: var(--mnu-blue); margin-bottom:14px;">🏆 종합 점수 기준 전체 대학 순위 목록</h3>
+      <div class="ranking-list-container" id="ranking-list-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- Footer (공식 홈페이지 푸터 구현) -->
+    <footer>
+      <div class="footer-top">
+        <span class="footer-logo-txt">국립목포대학교</span>
+        <ul class="footer-links">
+          <li><a href="https://www.mokpo.ac.kr" target="_blank">대학 홈페이지 바로가기</a></li>
+          <li><a href="https://www.academyinfo.go.kr" target="_blank">대학알리미 사이트 바로가기</a></li>
+        </ul>
+      </div>
+      <div class="footer-text">
+        <p>[도림캠퍼스] (58554) 전라남도 무안군 청계면 영산로 1666 | Tel: 061-450-2114</p>
+        <p>[남악캠퍼스] (58544) 전라남도 무안군 삼향읍 남악로 190 | [담양캠퍼스] (57327) 전라남도 담양군 담양읍 죽향대로 1151</p>
+        <p style="margin-top: 8px; font-size: 11px; color: #64748B;">© MOKPO NATIONAL UNIVERSITY. All Rights Reserved.</p>
+        <p style="font-size: 10px; color: #475569; margin-top: 4px;">본 대시보드는 대학알리미의 핵심 통계 지표를 사용자 정의 가중치 모델로 계산하는 목포대학교 전용 경쟁력 시뮬레이터입니다.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Load Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
